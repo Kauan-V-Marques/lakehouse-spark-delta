@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+# local lakehouse output
+data/
+spark-warehouse/
+metastore_db/
+derby.log
+# Databricks bundle state
+.databricks/
