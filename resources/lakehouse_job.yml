@@ -1,0 +1,18 @@
+resources:
+  jobs:
+    lakehouse_medallion:
+      name: lakehouse-medallion
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: America/Sao_Paulo
+        pause_status: PAUSED
+      tasks:
+        - task_key: medallion_pipeline
+          notebook_task:
+            notebook_path: ../notebooks/run_pipeline.py
+            base_parameters:
+              data_dir: ${var.data_dir}
+              batches: "3"
+          # no cluster block -> runs on serverless compute (Delta Lake is built in)
+          max_retries: 1

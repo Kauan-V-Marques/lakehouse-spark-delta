@@ -1,0 +1,19 @@
+# Optional: Databricks Asset Bundle (deploy with `databricks bundle deploy -t dev`).
+# Not needed to run the project locally. Replace the workspace host before deploying.
+bundle:
+  name: lakehouse-spark-delta
+
+include:
+  - resources/*.yml
+
+variables:
+  data_dir:
+    description: Unity Catalog Volume used as the lakehouse root
+    default: /Volumes/main/lakehouse/files
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-0000000000000000.0.azuredatabricks.net
