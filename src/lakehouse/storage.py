@@ -114,8 +114,13 @@ class DeltaStore(TableStore):
             )
         if spec.insert:
             builder = builder.whenNotMatchedInsert(values={c: f"s.`{c}`" for c in columns})
+        version_before = target.history(1).select("version").first()[0]
         builder.execute()
-        metrics = target.history(1).select("operationMetrics").first()[0]
+        version, metrics = target.history(1).select("version", "operationMetrics").first()
+        if version == version_before:
+            # A MERGE that changes nothing may commit no version. The latest metrics would then
+            # belong to the previous operation.
+            return MergeResult(0, 0)
         return MergeResult(
             int(metrics.get("numTargetRowsInserted", 0)),
             int(metrics.get("numTargetRowsUpdated", 0)),
